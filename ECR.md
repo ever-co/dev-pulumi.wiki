@@ -1,0 +1,3 @@
+### AWS Elastic Container Registry
+
+Here I've detailed some of configuration of our ECR repositories. We have repositories for our `Gauzy API`, `Gauzy WebApp` and custom `Jenkins` images. We use a simple lifecycle policy of removing API images older than `2 days` (they're usually the bigger one), WebApp images older than `7 days` and Jenkins images when there is `more than 3` of them. We also have a separate user on AWS for Jenkins, which mainly has the `AmazonEC2ContainerRegistryPowerUser` policy attached.
