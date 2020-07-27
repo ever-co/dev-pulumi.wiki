@@ -1,0 +1,4 @@
+### Jenkins
+
+This page includes information about the configuration and deployment of Jenkins. At the time writing, Jenkins is deployed onto an `AWS EKS` cluster using the `Pulumi` Infrastructure as Code that we have on this repository. Currently for Jenkins, the following are created.
+1. `EBS` on AWS to store data for the Jenkins instance. This is mounted on `/var/jenkins_home/` inside the Jenkins pod. The EBS can only be available in one zone at a time, this means that the selector on the pod must check for labels on the nodes to make sure it's scheduled on a node that's in the same zone as the `EBS`. You can check the labels on the nodes with `kubectl get nodes --show-labels`.
