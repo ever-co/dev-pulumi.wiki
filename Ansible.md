@@ -1,1 +1,2 @@
-#
+#### Playbooks
+We currently have our Ansible playbooks within the `playbooks/` directory of the repository. These playbooks are used for provisioning the instance created to function as the Jenkins build agent. In some workloads, it might make sense to use instances that have `NVMe` ephemeral storage if the workload is very I/O intensive. In such cases, you can use the playbook that contains `nvme` within the file name and Ansible will make sure that Docker uses this fast drive for all its operations.
